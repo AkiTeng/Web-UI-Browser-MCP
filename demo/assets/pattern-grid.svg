@@ -1,0 +1,10 @@
+<svg width="400" height="260" viewBox="0 0 400 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M0 0H400V260H0V0Z" fill="#F7EFE1"/>
+  <path d="M0 65H400" stroke="#E9D6B7"/>
+  <path d="M0 130H400" stroke="#E9D6B7"/>
+  <path d="M0 195H400" stroke="#E9D6B7"/>
+  <path d="M100 0V260" stroke="#E9D6B7"/>
+  <path d="M200 0V260" stroke="#E9D6B7"/>
+  <path d="M300 0V260" stroke="#E9D6B7"/>
+</svg>
+

@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Web UI Browser MCP Controller",
+  "version": "0.1.0",
+  "description": "Permission center for safe current-page capture and optional full browser control.",
+  "permissions": ["storage", "activeTab", "scripting", "downloads", "debugger"],
+  "host_permissions": ["http://127.0.0.1:48231/*", "http://localhost:48231/*", "<all_urls>"],
+  "optional_permissions": ["tabs"],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["floating-ui.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Web UI Permission Center",
+    "default_popup": "permission-page.html"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "copy": "The CTA triggered a fetch, replaced this paragraph, and appended a list of detected UI-side artifacts.",
+  "items": [
+    "Captured fetch/XHR activity from the selected interaction",
+    "Observed DOM mutations in the details panel",
+    "Preserved component screenshot, styles, and assets in the report"
+  ]
+}
+

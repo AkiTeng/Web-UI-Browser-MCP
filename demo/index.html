@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Web UI Browser MCP Demo</title>
+    <link rel="icon" href="/assets/icon-star.svg" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="hero">
+        <p class="eyebrow">Local Audit Demo</p>
+        <h1>Authenticated UI audit without leaving your browser</h1>
+        <p class="lede">
+          This page exists only to demonstrate the MCP capture flow: component selection,
+          asset export, runtime inspection, and interaction tracing.
+        </p>
+      </section>
+
+      <section class="component-grid">
+        <article class="product-card" data-testid="demo-product-card">
+          <div class="card-media">
+            <img
+              class="product-image"
+              src="/assets/hero-art.svg"
+              alt="Illustration for MCP demo"
+            />
+            <span class="status-pill" id="status-pill">Idle</span>
+          </div>
+
+          <div class="card-content">
+            <div class="title-row">
+              <h2 id="card-title">UI Audit Capture Kit</h2>
+              <img class="tiny-icon" src="/assets/icon-star.svg" alt="" />
+            </div>
+
+            <p class="description" id="card-description">
+              Select this card, inspect its structure, export its resources, then trigger the CTA
+              to observe network and DOM changes.
+            </p>
+
+            <label class="editor">
+              <span>Live title editor</span>
+              <input id="title-input" value="UI Audit Capture Kit" />
+            </label>
+
+            <div class="card-actions">
+              <button id="load-details-button" class="primary-button" type="button">
+                Load interaction details
+              </button>
+              <a class="secondary-link" href="#details-panel">Jump to details</a>
+            </div>
+          </div>
+        </article>
+
+        <aside class="details-panel" id="details-panel">
+          <div class="panel-header">
+            <img class="panel-icon" src="/assets/icon-chip.svg" alt="" />
+            <div>
+              <p class="panel-label">Interaction output</p>
+              <h3>Observed changes</h3>
+            </div>
+          </div>
+          <p id="details-copy">
+            Press the button to fetch demo JSON and mutate this section.
+          </p>
+          <ul id="details-list"></ul>
+        </aside>
+      </section>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
+

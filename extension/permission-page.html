@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Web UI Permission Center</title>
+    <link rel="stylesheet" href="permission-page.css" />
+  </head>
+  <body>
+    <main class="panel-shell">
+      <section class="status-card">
+        <div class="status-row">
+          <span class="status-label">Current access</span>
+          <strong id="mode-summary">None</strong>
+        </div>
+        <div class="status-row bridge-row">
+          <span class="status-label">Local bridge</span>
+          <strong id="bridge-summary">Disconnected</strong>
+        </div>
+        <p id="status-message" class="status-message">
+          Enable current page capture or full browser controller to unlock UI selection.
+        </p>
+        <p id="bridge-message" class="status-message">
+          Start the local MCP server to sync extension state on this machine.
+        </p>
+      </section>
+
+      <section class="mode-list">
+        <article class="mode-card">
+          <div class="mode-copy">
+            <h2>Capture Current Page Only</h2>
+            <p>
+              Restrict the extension to the active tab for inspection and style checks.
+            </p>
+          </div>
+          <label class="switch">
+            <input id="capture-current-page-toggle" type="checkbox" />
+            <span class="switch-track"></span>
+          </label>
+        </article>
+
+        <article class="mode-card mode-card-warning">
+          <div class="mode-copy">
+            <h2>Full Browser Controller</h2>
+            <p>
+              Request broader permissions for tab-wide controller features when you need them.
+            </p>
+          </div>
+          <label class="switch">
+            <input id="full-browser-controller-toggle" type="checkbox" />
+            <span class="switch-track"></span>
+          </label>
+        </article>
+      </section>
+
+      <section class="selection-card">
+        <div class="selection-header">
+          <p class="mode-label">Latest UI Selection</p>
+          <span id="selection-state-pill" class="pill">Empty</span>
+        </div>
+
+        <p id="selection-empty-state" class="selection-empty-state">
+          No UI selected yet. Start selection on the active page to capture it.
+        </p>
+
+        <div id="selection-body" class="selection-body" hidden>
+          <div class="selection-preview">
+            <p class="selection-preview-label">Selected UI Preview</p>
+            <div class="selection-preview-surface">
+              <div class="selection-preview-dot"></div>
+              <div class="selection-preview-lines">
+                <span></span>
+                <span></span>
+              </div>
+              <button type="button" class="selection-preview-button">Live Theme</button>
+            </div>
+          </div>
+
+          <dl class="selection-grid">
+            <div>
+              <dt>Selector</dt>
+              <dd id="selection-selector">None yet</dd>
+            </div>
+            <div>
+              <dt>Tag</dt>
+              <dd id="selection-tag">-</dd>
+            </div>
+            <div>
+              <dt>URL</dt>
+              <dd id="selection-url">-</dd>
+            </div>
+            <div>
+              <dt>Preview</dt>
+              <dd id="selection-text">-</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="selection-actions">
+          <button id="start-picker-button" class="primary-button" type="button">
+            Start UI Selection
+          </button>
+          <button id="clear-selection-button" class="secondary-button" type="button" hidden>
+            Clear Selection
+          </button>
+          <button id="download-selection-button" class="secondary-button selection-download-button" type="button" hidden>
+            Download Capture ZIP
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="permission-page.js"></script>
+  </body>
+</html>

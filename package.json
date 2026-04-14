@@ -1,0 +1,26 @@
+{
+  "name": "web-ui-browser-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local MCP server for authenticated UI auditing in Chrome.",
+  "scripts": {
+    "start": "node src/server.js",
+    "build:float": "vite build",
+    "dev:float": "vite build --watch",
+    "smoke": "node scripts/smoke-test.mjs",
+    "live-demo": "node scripts/live-demo.mjs",
+    "show-extension-state": "node scripts/show-extension-state.mjs"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "^2.10.2",
+    "preact": "^10.27.2",
+    "vite": "^7.1.7"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "corner-smoothing": "^0.1.5"
+  }
+}
