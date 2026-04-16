@@ -7,9 +7,7 @@
   "scripts": {
     "start": "node src/server.js",
     "build:float": "vite build",
-    "build:glass": "vite build --config vite.config.glass.js",
     "dev:float": "vite build --watch",
-    "dev:glass": "vite build --config vite.config.glass.js --watch",
     "smoke": "node scripts/smoke-test.mjs",
     "live-demo": "node scripts/live-demo.mjs",
     "show-extension-state": "node scripts/show-extension-state.mjs"
