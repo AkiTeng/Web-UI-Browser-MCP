@@ -6,7 +6,7 @@ export default defineConfig({
   build: {
     outDir: "extension",
     emptyOutDir: false,
-    copyPublicDir: false,
+    copyPublicDir: true,
     lib: {
       entry: "src/floating-ui/main.jsx",
       formats: ["iife"],
