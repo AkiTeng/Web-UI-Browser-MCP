@@ -1,6 +1,5 @@
 import { render } from "preact";
 import { App } from "./App.jsx";
-import { GlassDebugControls } from "./components/GlassDebugControls.jsx";
 import styles from "./styles.css?inline";
 
 const HOST_ATTR = "data-webui-float-host";
@@ -36,20 +35,6 @@ function bootstrap() {
   shadowRoot.appendChild(mountNode);
 
   render(<App hostElement={host} />, mountNode);
-
-  const glassHost = document.createElement("div");
-  glassHost.setAttribute("data-webui-glass-host", "1");
-
-  const glassStyle = document.createElement("style");
-  glassStyle.textContent = styles;
-  glassHost.appendChild(glassStyle);
-
-  const glassMountNode = document.createElement("div");
-  glassHost.appendChild(glassMountNode);
-  document.documentElement.appendChild(glassHost);
-
-  render(<GlassDebugControls />, glassMountNode);
-
 }
 
 if (document.readyState === "loading") {

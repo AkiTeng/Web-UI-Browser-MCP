@@ -523,19 +523,28 @@ function parseShadowEffectsFromBoxShadow(boxShadow) {
 
   const parsed = [];
   for (const layer of layers) {
-    const match = layer.match(/^(inset\s+)?(-?\d+(?:\.\d+)?)px\s+(-?\d+(?:\.\d+)?)px\s+(\d+(?:\.\d+)?)px(?:\s+(-?\d+(?:\.\d+)?)px)?\s+(.+)$/i);
+    const normalizedLayer = String(layer ?? "").trim();
+    const colorLastMatch = normalizedLayer.match(/^(inset\s+)?(-?\d+(?:\.\d+)?)px\s+(-?\d+(?:\.\d+)?)px\s+(\d+(?:\.\d+)?)px(?:\s+(-?\d+(?:\.\d+)?)px)?\s+(.+)$/i);
+    const colorFirstMatch = normalizedLayer.match(/^(inset\s+)?(.+?)\s+(-?\d+(?:\.\d+)?)px\s+(-?\d+(?:\.\d+)?)px\s+(\d+(?:\.\d+)?)px(?:\s+(-?\d+(?:\.\d+)?)px)?$/i);
+    const match = colorLastMatch || colorFirstMatch;
     if (!match) {
       return [];
     }
 
-    const { hex, alpha } = toColorState(match[6]);
+    const isColorFirst = match === colorFirstMatch;
+    const colorValue = isColorFirst ? match[2] : match[6];
+    const xValue = isColorFirst ? match[3] : match[2];
+    const yValue = isColorFirst ? match[4] : match[3];
+    const blurValue = isColorFirst ? match[5] : match[4];
+    const spreadValue = isColorFirst ? match[6] : match[5];
+    const { hex, alpha } = toColorState(colorValue);
     parsed.push(createEffectLayer(match[1] ? "inner-shadow" : "drop-shadow", {
       hex,
       alpha: Number(alpha),
-      x: Math.round(Number(match[2]) || 0),
-      y: Math.round(Number(match[3]) || 0),
-      blur: Math.max(0, Math.round(Number(match[4]) || 0)),
-      spread: Math.round(Number(match[5] ?? 0) || 0),
+      x: Math.round(Number(xValue) || 0),
+      y: Math.round(Number(yValue) || 0),
+      blur: Math.max(0, Math.round(Number(blurValue) || 0)),
+      spread: Math.round(Number(spreadValue ?? 0) || 0),
     }));
   }
 
